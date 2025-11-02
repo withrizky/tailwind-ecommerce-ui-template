@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Verifikasi Dikirim - withMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+
+      /* Animasi amplop */
+      .envelope {
+        width: 120px;
+        height: 80px;
+        position: relative;
+        background: #3b82f6;
+        margin: 0 auto;
+        border-radius: 6px;
+        overflow: hidden;
+        transform-origin: bottom;
+        animation: bounce 1.6s infinite;
+      }
+
+      .envelope::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 120px;
+        height: 60px;
+        background: #60a5fa;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+
+      @keyframes bounce {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      /* Confetti biru */
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #60a5fa;
+        top: 0;
+        animation: fall 3s linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Tombol cek email */
+      .btn-check {
+        background-color: #3b82f6;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .btn-check:hover {
+        background-color: #2563eb;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 flex items-center justify-center h-screen relative">
+    <!-- Confetti -->
+    <script>
+      for (let i = 0; i < 15; i++) {
+        const c = document.createElement('div');
+        c.classList.add('confetti');
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = ['#3b82f6', '#60a5fa', '#93c5fd'][
+          Math.floor(Math.random() * 3)
+        ];
+        c.style.width = Math.random() * 8 + 6 + 'px';
+        c.style.height = c.style.width;
+        c.style.animationDuration = Math.random() * 3 + 2 + 's';
+        document.body.appendChild(c);
+      }
+    </script>
+
+    <!-- Card -->
+    <div
+      class="bg-white p-10 rounded-3xl shadow-xl text-center max-w-md w-full z-10"
+    >
+      <div class="envelope mb-8"></div>
+
+      <h1 class="text-3xl font-semibold text-gray-800 mb-3">
+        Email Verifikasi Dikirim!
+      </h1>
+      <p class="text-gray-600 mb-6">
+        Kami telah mengirimkan tautan verifikasi ke alamat email Anda.<br />
+        Silakan periksa kotak masuk atau folder spam Anda.
+      </p>
+
+      <button
+        class="btn-check w-full mb-4"
+        onclick="window.location.href='https://mail.google.com';"
+      >
+        Cek Email Sekarang
+      </button>
+
+      <p class="text-sm text-gray-500">
+        Belum menerima email?
+        <a href="#" class="text-blue-600 font-medium hover:underline"
+          >Kirim Ulang</a
+        >
+      </p>
+    </div>
+  </body>
+</html>

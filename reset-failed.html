@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Gagal Direset - withMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+
+      /* Animasi ikon silang */
+      .crossmark {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: block;
+        stroke-width: 3;
+        stroke: #ef4444;
+        stroke-miterlimit: 10;
+        box-shadow: inset 0px 0px 0px #ef4444;
+        animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+      }
+      .crossmark__circle {
+        stroke-dasharray: 166;
+        stroke-dashoffset: 166;
+        stroke-width: 3;
+        stroke-miterlimit: 10;
+        stroke: #ef4444;
+        fill: none;
+        animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+      }
+      .crossmark__cross {
+        transform-origin: 50% 50%;
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+      }
+
+      @keyframes stroke {
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes scale {
+        0%, 100% { transform: none; }
+        50% { transform: scale3d(1.1, 1.1, 1); }
+      }
+      @keyframes fill {
+        100% { box-shadow: inset 0px 0px 0px 60px #ef4444; }
+      }
+
+      /* Confetti animasi (abu-abu lembut biar beda dari success) */
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #9ca3af;
+        top: 0;
+        animation: fall 3s linear infinite;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 flex items-center justify-center h-screen relative">
+    <!-- Confetti -->
+    <script>
+      for (let i = 0; i < 15; i++) {
+        const c = document.createElement('div');
+        c.classList.add('confetti');
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = ['#9ca3af', '#d1d5db', '#f87171'][
+          Math.floor(Math.random() * 3)
+        ];
+        c.style.width = Math.random() * 8 + 6 + 'px';
+        c.style.height = c.style.width;
+        c.style.animationDuration = Math.random() * 3 + 2 + 's';
+        document.body.appendChild(c);
+      }
+
+      // redirect otomatis
+      setTimeout(() => {
+        window.location.href = 'forgot-password.html';
+      }, 6000);
+    </script>
+
+    <!-- Card -->
+    <div
+      class="bg-white p-10 rounded-3xl shadow-xl text-center max-w-md w-full z-10"
+    >
+      <svg
+        class="crossmark mx-auto mb-6"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 52 52"
+      >
+        <circle class="crossmark__circle" cx="26" cy="26" r="25" fill="none" />
+        <path
+          class="crossmark__cross"
+          fill="none"
+          stroke="#fff"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M16 16 36 36 M36 16 16 36"
+        />
+      </svg>
+
+      <h1 class="text-3xl font-semibold text-gray-800 mb-3">
+        Reset Kata Sandi Gagal!
+      </h1>
+      <p class="text-gray-600 mb-6">
+        Terjadi kesalahan saat mencoba memperbarui kata sandi Anda.<br />
+        Silakan periksa kembali data yang dimasukkan dan coba lagi.
+      </p>
+
+      <button
+        onclick="window.location.href='forgot-password.html'"
+        class="bg-red-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-red-700 transition-all duration-300 mb-4"
+      >
+        🔁 Coba Lagi
+      </button>
+
+      <!-- Progress Redirect -->
+      <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+        <div
+          id="progress"
+          class="bg-red-600 h-2 rounded-full"
+          style="width: 0%"
+        ></div>
+      </div>
+      <p class="text-sm text-gray-500">
+        Mengalihkan ke halaman reset dalam <span id="countdown">6</span> detik...
+      </p>
+    </div>
+
+    <script>
+      // animasi progress bar dan countdown
+      let progress = 0;
+      let countdown = 6;
+      const progressBar = document.getElementById('progress');
+      const countdownEl = document.getElementById('countdown');
+
+      const interval = setInterval(() => {
+        progress += 16.6;
+        countdown -= 1;
+        progressBar.style.width = progress + '%';
+        countdownEl.textContent = countdown;
+        if (progress >= 100) clearInterval(interval);
+      }, 1000);
+    </script>
+  </body>
+</html>

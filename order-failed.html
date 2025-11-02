@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pembayaran Gagal - withMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body { font-family: 'Inter', sans-serif; background: #f8fafc; }
+
+      /* Cross / fail animation */
+      .xmark {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto;
+        position: relative;
+        background: #fee2e2; /* soft red bg */
+        box-shadow: 0 10px 30px rgba(239, 68, 68, 0.12);
+        animation: pulse 0.9s ease-in-out;
+      }
+      @keyframes pulse {
+        0% { transform: scale(.98); opacity: 0.95; }
+        50% { transform: scale(1.03); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .xmark svg { display:block; margin: 18px auto 0; }
+      .x-line {
+        stroke: #ef4444;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 60;
+        stroke-dashoffset: 60;
+        animation: draw 0.45s cubic-bezier(.65,0,.35,1) forwards;
+      }
+      @keyframes draw {
+        to { stroke-dashoffset: 0; }
+      }
+
+      /* small shake for card on appear */
+      @keyframes shake {
+        0% { transform: translateY(-6px); opacity: 0; }
+        60% { transform: translateY(2px); opacity: 1; }
+        100% { transform: translateY(0); opacity: 1; }
+      }
+
+      /* progress bar animation handled by JS */
+    </style>
+  </head>
+
+  <body class="min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full px-6">
+      <div class="bg-white rounded-3xl shadow-xl p-8 animate-[shake_500ms_ease-out]">
+        <!-- animated cross -->
+        <div class="xmark mb-6">
+          <svg width="74" height="74" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="x-line" d="M6 6L18 18" />
+            <path class="x-line" d="M6 18L18 6" style="animation-delay:0.12s" />
+          </svg>
+        </div>
+
+        <h1 class="text-2xl font-semibold text-gray-800 text-center mb-2">
+          Pembayaran Gagal
+        </h1>
+
+        <p class="text-center text-gray-600 mb-4">
+          Maaf, pembayaran Anda tidak berhasil diproses. Silakan periksa kembali metode pembayaran atau coba lagi.
+        </p>
+
+        <!-- error details (collapsible-like look) -->
+        <div class="bg-red-50 border border-red-100 rounded-xl p-3 mb-4 text-sm text-red-700">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v2m0 4h.01"></path>
+              <path d="M21.7 12.3a9 9 0 11-19.4 0 9 9 0 0119.4 0z"></path>
+            </svg>
+            <div>
+              <div class="font-medium">Permasalahan:</div>
+              <div class="text-gray-600 mt-1">Kemungkinan: saldo tidak mencukupi, timeout gateway, atau kesalahan pada metode pembayaran.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- actions -->
+        <div class="grid gap-3">
+          <button id="retryNow" class="w-full bg-white border border-blue-600 text-blue-600 py-3 rounded-xl font-semibold hover:bg-blue-50 transition">
+            Coba Lagi Sekarang
+          </button>
+
+          <button id="goCheckout" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">
+            Kembali ke Checkout
+          </button>
+
+          <a href="mailto:support@withmarket.example" class="text-center text-sm text-gray-500 hover:text-blue-600 transition mt-1">
+            Butuh bantuan? Hubungi support
+          </a>
+        </div>
+
+        <!-- progress + countdown -->
+        <div class="mt-6">
+          <div class="w-full bg-gray-200 rounded-full h-2 mb-2 overflow-hidden">
+            <div id="progress" class="h-2 rounded-full bg-blue-600" style="width:0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-sm text-gray-500">
+            <div>Auto kembali ke checkout dalam <span id="count">6</span>s</div>
+            <div id="hint" class="text-gray-400">atau tekan "Kembali ke Checkout"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- small footer -->
+      <div class="text-center mt-6 text-xs text-gray-400">
+        Transaksi ID: <span id="txid">#TRX-<span class="font-mono">`12345678`</span></span>
+      </div>
+    </div>
+
+    <script>
+      // countdown and progress to redirect to checkout.html
+      let seconds = 6;
+      const countEl = document.getElementById('count');
+      const progressEl = document.getElementById('progress');
+
+      // Update progress smoothly every 100ms
+      const totalMs = seconds * 1000;
+      const stepMs = 100;
+      let elapsed = 0;
+
+      const timer = setInterval(() => {
+        elapsed += stepMs;
+        const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+        progressEl.style.width = pct + '%';
+        // update seconds every 1s
+        const secLeft = Math.max(0, Math.ceil((totalMs - elapsed)/1000));
+        countEl.textContent = secLeft;
+        if (elapsed >= totalMs) {
+          clearInterval(timer);
+          // redirect to checkout (you can change path)
+          window.location.href = 'checkout.html';
+        }
+      }, stepMs);
+
+      // Buttons behavior
+      document.getElementById('goCheckout').addEventListener('click', () => {
+        window.location.href = 'checkout.html';
+      });
+
+      document.getElementById('retryNow').addEventListener('click', () => {
+        // UX: disable button and show small loading state, then redirect to a retry endpoint or reload checkout
+        const btn = document.getElementById('retryNow');
+        btn.disabled = true;
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+        btn.textContent = 'Mencoba...';
+        // emulate retry process: after small delay go to checkout (or call payment retry endpoint)
+        setTimeout(() => {
+          window.location.href = 'checkout.html';
+        }, 800);
+      });
+
+      // Optional: allow ESC to go back to checkout quickly
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.location.href = 'checkout.html';
+        }
+      });
+    </script>
+  </body>
+</html>

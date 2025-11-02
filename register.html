@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Akun | withMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      .fade-in {
+        animation: fadeIn 0.6s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Container -->
+    <div
+      class="min-h-screen flex flex-col justify-center items-center px-6 fade-in"
+    >
+      <!-- Logo -->
+      <div class="flex items-center gap-2 mb-8">
+        <div
+          class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-lg"
+        >
+          WM
+        </div>
+        <h1 class="text-2xl font-semibold text-blue-600">withMarket</h1>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-2">
+          Buat Akun Baru ✨
+        </h2>
+        <p class="text-gray-500 mb-6 text-sm">
+          Daftar sekarang dan nikmati pengalaman belanja terbaik di withMarket.
+        </p>
+
+        <form action="dashboard.html" method="GET" class="space-y-5">
+          <div>
+            <label class="block text-gray-600 mb-2 font-medium"
+              >Nama Lengkap</label
+            >
+            <input
+              type="text"
+              placeholder="Nama lengkap anda"
+              required
+              class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label class="block text-gray-600 mb-2 font-medium">Email</label>
+            <input
+              type="email"
+              placeholder="nama@email.com"
+              required
+              class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label class="block text-gray-600 mb-2 font-medium"
+              >Kata Sandi</label
+            >
+            <input
+              type="password"
+              placeholder="••••••••"
+              required
+              class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label class="block text-gray-600 mb-2 font-medium"
+              >Konfirmasi Kata Sandi</label
+            >
+            <input
+              type="password"
+              placeholder="Ulangi kata sandi"
+              required
+              class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none transition"
+            />
+          </div>
+
+          <div class="flex items-start text-sm text-gray-600">
+            <input
+              type="checkbox"
+              class="mr-2 mt-1 accent-blue-600"
+              required
+            />
+            <p>
+              Saya setuju dengan
+              <a href="#" class="text-blue-600 font-medium hover:underline"
+                >Syarat & Ketentuan</a
+              >
+              serta
+              <a href="#" class="text-blue-600 font-medium hover:underline"
+                >Kebijakan Privasi</a
+              >.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition shadow-md hover:shadow-lg"
+          >
+            Daftar Sekarang
+          </button>
+        </form>
+
+        <p class="text-center text-gray-600 text-sm mt-6">
+          Sudah punya akun?
+          <a href="login.html" class="text-blue-600 font-medium hover:underline"
+            >Masuk di sini</a
+          >
+        </p>
+
+        <div class="flex items-center my-6">
+          <div class="flex-grow border-t border-gray-200"></div>
+          <span class="px-3 text-gray-400 text-sm">atau</span>
+          <div class="flex-grow border-t border-gray-200"></div>
+        </div>
+
+        <button
+          class="w-full flex items-center justify-center gap-2 border border-gray-300 hover:border-blue-400 rounded-lg py-2.5 text-gray-700 hover:text-blue-600 transition"
+        >
+          <img
+            src="https://www.svgrepo.com/show/475656/google-color.svg"
+            alt="Google"
+            class="w-5 h-5"
+          />
+          Daftar dengan Google
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <p class="mt-8 text-gray-400 text-sm text-center">
+        © 2025 withMarket. Semua hak dilindungi.
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Produk - withMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+      <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+        <div class="text-2xl font-bold text-blue-600">withMarket</div>
+
+        <div class="flex items-center gap-3 w-full max-w-lg">
+          <input
+            type="text"
+            placeholder="Cari produk..."
+            class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all duration-200"
+          />
+          <button
+            class="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition-all duration-200"
+          >
+            🔍
+          </button>
+        </div>
+
+        <div class="flex items-center gap-6 text-gray-600">
+          <button class="hover:text-blue-600 transition">❤️</button>
+          <button class="hover:text-blue-600 transition">🛒</button>
+          <div class="relative group">
+            <button class="hover:text-blue-600 font-medium flex items-center">
+              👤 Akun ▾
+            </button>
+            <div
+              class="absolute hidden group-hover:block right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg w-44 text-sm"
+            >
+              <a href="#" class="block px-4 py-2 hover:bg-blue-50">Profil Saya</a>
+              <a href="#" class="block px-4 py-2 hover:bg-blue-50">Pesanan Saya</a>
+              <a href="#" class="block px-4 py-2 hover:bg-blue-50">Wishlist</a>
+              <div class="border-t"></div>
+              <a
+                href="#"
+                class="block px-4 py-2 text-red-500 hover:bg-red-50 rounded-b-xl"
+                >Keluar</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Product Detail Section -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Left: Product Images -->
+        <div>
+          <div class="bg-white p-6 rounded-3xl shadow-md">
+            <img
+              src="https://picsum.photos/800/600?random=12"
+              class="w-full h-96 object-cover rounded-2xl"
+              alt="Product Image"
+            />
+          </div>
+
+          <div class="flex gap-3 mt-4">
+            <img
+              src="https://picsum.photos/200/150?random=11"
+              class="w-20 h-20 object-cover rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-500 transition"
+            />
+            <img
+              src="https://picsum.photos/200/150?random=13"
+              class="w-20 h-20 object-cover rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-500 transition"
+            />
+            <img
+              src="https://picsum.photos/200/150?random=14"
+              class="w-20 h-20 object-cover rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-500 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Product Info -->
+        <div>
+          <h1 class="text-3xl font-semibold mb-3">
+            Headphone Wireless Pro X Series
+          </h1>
+
+          <div class="flex items-center gap-2 mb-4">
+            <div class="flex text-yellow-400 text-lg">★★★★★</div>
+            <p class="text-sm text-gray-500">(1.254 ulasan)</p>
+          </div>
+
+          <p class="text-3xl font-bold text-blue-600 mb-4">Rp 1.450.000</p>
+
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Nikmati pengalaman audio terbaik dengan Headphone Wireless Pro X.
+            Dilengkapi noise-cancelling generasi terbaru, baterai tahan hingga
+            40 jam, dan desain ergonomis untuk kenyamanan sepanjang hari.
+          </p>
+
+          <div class="flex items-center gap-4 mb-6">
+            <label class="font-medium text-gray-700">Warna:</label>
+            <div class="flex gap-2">
+              <button class="w-6 h-6 bg-black rounded-full border border-gray-300"></button>
+              <button class="w-6 h-6 bg-blue-500 rounded-full border border-gray-300"></button>
+              <button class="w-6 h-6 bg-gray-300 rounded-full border border-gray-300"></button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 mb-6">
+            <label class="font-medium text-gray-700">Jumlah:</label>
+            <input
+              type="number"
+              value="1"
+              class="w-16 border border-gray-300 rounded-xl text-center py-1 focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+          </div>
+
+          <div class="flex gap-4">
+            <button
+              class="bg-blue-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-blue-700 transition w-1/2"
+            >
+              Tambah ke Keranjang 🛒
+            </button>
+            <button
+              class="border border-blue-600 text-blue-600 font-semibold px-6 py-3 rounded-xl hover:bg-blue-50 transition w-1/2"
+            >
+              Beli Sekarang ⚡
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Details -->
+      <div class="mt-16 bg-white p-8 rounded-3xl shadow-sm">
+        <h2 class="text-2xl font-semibold mb-4 text-gray-800">
+          Deskripsi Produk
+        </h2>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          Headphone Wireless Pro X Series adalah pilihan ideal bagi pencinta
+          musik sejati. Dengan teknologi Bluetooth 5.3, koneksi tetap stabil
+          hingga jarak 15 meter. Dilengkapi mikrofon canggih untuk panggilan
+          jernih dan mode gaming untuk latency rendah.
+        </p>
+
+        <h3 class="text-lg font-semibold text-gray-800 mb-3">
+          Spesifikasi Produk
+        </h3>
+        <ul class="list-disc pl-6 text-gray-600 space-y-1">
+          <li>Bluetooth 5.3 + NFC pairing</li>
+          <li>Noise Cancelling Active (ANC)</li>
+          <li>Baterai hingga 40 jam pemakaian</li>
+          <li>Port USB-C Fast Charging</li>
+          <li>Desain ringan dengan bahan premium</li>
+        </ul>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="mt-16 bg-white p-8 rounded-3xl shadow-sm">
+        <h2 class="text-2xl font-semibold mb-4 text-gray-800">
+          Ulasan Pembeli 💬
+        </h2>
+
+        <div class="space-y-6">
+          <div class="border-b border-gray-100 pb-4">
+            <div class="flex items-center gap-3">
+              <img
+                src="https://i.pravatar.cc/40?img=3"
+                class="w-10 h-10 rounded-full"
+              />
+              <div>
+                <p class="font-semibold text-gray-800">Rizky Aditya</p>
+                <div class="text-yellow-400 text-sm">★★★★★</div>
+              </div>
+            </div>
+            <p class="mt-3 text-gray-600">
+              Kualitas suaranya mantap banget, bass-nya dalam tapi tetap jernih.
+              Baterai juga awet, bisa sampai 2 hari full! Worth it banget!
+            </p>
+          </div>
+
+          <div class="border-b border-gray-100 pb-4">
+            <div class="flex items-center gap-3">
+              <img
+                src="https://i.pravatar.cc/40?img=5"
+                class="w-10 h-10 rounded-full"
+              />
+              <div>
+                <p class="font-semibold text-gray-800">Nadia Pratama</p>
+                <div class="text-yellow-400 text-sm">★★★★☆</div>
+              </div>
+            </div>
+            <p class="mt-3 text-gray-600">
+              Suara bagus tapi agak berat di kepala kalau dipakai lama. Desainnya
+              keren banget, premium look.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 bg-white border-t border-gray-200 py-8">
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 px-6 text-sm text-gray-600"
+      >
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3">withMarket</h4>
+          <p class="text-gray-500">
+            Marketplace modern untuk pengalaman belanja terbaik di Indonesia.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3">Bantuan</h4>
+          <ul class="space-y-1">
+            <li><a href="#" class="hover:text-blue-600">Cara Belanja</a></li>
+            <li><a href="#" class="hover:text-blue-600">Pembayaran</a></li>
+            <li><a href="#" class="hover:text-blue-600">Pengiriman</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3">Perusahaan</h4>
+          <ul class="space-y-1">
+            <li><a href="#" class="hover:text-blue-600">Tentang Kami</a></li>
+            <li><a href="#" class="hover:text-blue-600">Karier</a></li>
+            <li><a href="#" class="hover:text-blue-600">Kontak</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center text-gray-400 text-sm mt-6">
+        © 2025 withMarket. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>
